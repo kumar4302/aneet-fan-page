@@ -1,0 +1,631 @@
+/* ------------------------------------------ */
+/* --- 1. Base Styles & Variables (Mobile-First) --- */
+/* ------------------------------------------ */
+:root {
+    --primary-color: #ff69b4; /* Aesthetic Pink */
+    --secondary-color: #4a4e69; /* Dark Gray for text/accents */
+    --tertiary-color: #9d8189; /* Muted contrast color */
+    --background-color: #f8f7f9; /* Light, soft background */
+    --card-background: #ffffff;
+    --font-stack: 'Inter', sans-serif;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-stack);
+    line-height: 1.6;
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    scroll-behavior: smooth;
+}
+
+h1, h2, h3 {
+    color: var(--secondary-color);
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+h2 {
+    font-size: 1.8em;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+    margin: 0 auto 30px auto;
+    width: fit-content;
+}
+
+.section-padding {
+    padding: 40px 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Common CTA Button Style */
+.cta-button, .message-form button {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.2s;
+    text-decoration: none;
+    display: inline-block;
+    margin-top: 15px;
+    box-shadow: 0 4px 6px rgba(255, 105, 180, 0.4);
+}
+
+.cta-button:hover, .message-form button:hover {
+    background-color: #e35a9f;
+    transform: translateY(-2px);
+}
+
+/* ------------------------------------------ */
+/* --- 2. Header & Navigation (Mobile) --- */
+/* ------------------------------------------ */
+.main-header {
+    background-color: var(--card-background);
+    box-shadow: var(--shadow);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.6em;
+    color: var(--primary-color);
+    letter-spacing: 1px;
+}
+
+/* Mobile Menu Setup (Hidden by default on mobile) */
+.nav-menu {
+    display: none; 
+    flex-direction: column;
+    position: absolute;
+    top: 65px; 
+    left: 0;
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.nav-menu.active {
+    display: flex; /* Show when toggled by JS */
+}
+
+.nav-menu a {
+    padding: 15px 20px;
+    text-decoration: none;
+    color: var(--secondary-color);
+    border-bottom: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.nav-menu a:hover {
+    background-color: #f0f0f0;
+    color: var(--primary-color);
+}
+
+.menu-toggle {
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-around;
+    width: 30px;
+    height: 25px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.bar {
+    width: 100%;
+    height: 3px;
+    background-color: var(--secondary-color);
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* ------------------------------------------ */
+/* --- 3. Hero Section --- */
+/* ------------------------------------------ */
+.hero-section {
+    position: relative;
+    text-align: center;
+    color: white;
+    padding: 50px 15px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, #ffc0cb 100%);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-image {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 6px solid rgba(255, 255, 255, 0.8);
+    margin-bottom: 20px;
+    box-shadow: var(--shadow);
+}
+
+.hero-text h1 {
+    font-size: 2.8em;
+    color: white;
+    margin-bottom: 5px;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+}
+
+.tagline {
+    font-style: italic;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+.social-links a {
+    color: white;
+    font-size: 1.8em;
+    margin: 0 12px;
+    transition: color 0.3s, transform 0.3s;
+}
+
+.social-links a:hover {
+    color: var(--secondary-color);
+    transform: scale(1.1);
+}
+
+/* ------------------------------------------ */
+/* --- 4. Gallery (Masonry-like) --- */
+/* ------------------------------------------ */
+.gallery-section {
+    text-align: center;
+}
+
+.gallery-categories {
+    margin-bottom: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.gallery-categories button {
+    background-color: var(--tertiary-color);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.3s;
+}
+
+.gallery-categories button:hover,
+.gallery-categories button[data-category="all"] { /* Default active style */
+    background-color: var(--primary-color);
+}
+
+
+.masonry-grid {
+    /* Simple Grid for mobile */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.gallery-item {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: opacity 0.3s, transform 0.3s;
+    box-shadow: var(--shadow);
+}
+
+.gallery-item:hover {
+    transform: scale(1.02);
+    opacity: 0.9;
+}
+
+/* ------------------------------------------ */
+/* --- 5. Featured Slider & Edits Grid --- */
+/* ------------------------------------------ */
+.slider-container {
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.featured-slide {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+}
+
+.slider-note {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--card-background);
+    border-radius: 0 0 12px 12px;
+}
+
+.edits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+.edit-preview {
+    background-color: var(--card-background);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.edit-preview img {
+    width: 100%;
+    max-height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.music-label {
+    font-size: 0.9em;
+    color: var(--tertiary-color);
+    margin-bottom: 10px;
+}
+
+.download-link {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ------------------------------------------ */
+/* --- 6. Bio, News, Quotes, Fan Wall --- */
+/* ------------------------------------------ */
+
+.bio-card {
+    background-color: var(--card-background);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: var(--shadow);
+}
+
+.fun-facts {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px dashed #e0e0e0;
+}
+
+.fun-facts ul {
+    list-style: none;
+    padding: 0;
+}
+
+.fun-facts li {
+    margin-bottom: 5px;
+}
+
+/* Quotes */
+.quote-card {
+    background-color: var(--card-background);
+    border-left: 5px solid var(--primary-color);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    position: relative;
+    box-shadow: var(--shadow);
+}
+
+.quote-card p {
+    font-style: italic;
+    color: var(--secondary-color);
+}
+
+.quote-card .source {
+    display: block;
+    text-align: right;
+    font-weight: 600;
+    margin-top: 10px;
+    color: var(--tertiary-color);
+    font-size: 0.9em;
+}
+
+.copy-button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+    font-size: 0.9em;
+    padding: 5px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+.copy-button:hover {
+    background-color: #ffe0f0;
+}
+
+
+/* News & Updates */
+.news-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.news-section li {
+    background-color: var(--card-background);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--tertiary-color);
+    /* Use flexbox for clean alignment of text and source link */
+    display: flex; 
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px; /* space between text and link */
+}
+
+/* News & Updates Link Styling */
+.news-section li a.news-source {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none; /* Remove underline by default */
+    flex-shrink: 0; /* Prevents the link from shrinking on mobile */
+    transition: color 0.2s, text-decoration 0.2s;
+    font-size: 0.9em;
+}
+
+.news-section li a.news-source:hover {
+    color: #e35a9f; /* Slightly darker pink on hover */
+    text-decoration: underline;
+}
+
+/* ------------------------------------------ */
+/* --- 7. Modal (Click to Enlarge) --- */
+/* ------------------------------------------ */
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 2000; 
+    padding-top: 60px; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgb(0,0,0); 
+    background-color: rgba(0,0,0,0.9); 
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 90%;
+    max-width: 900px;
+    border-radius: 10px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.close-btn:hover,
+.close-btn:focus {
+  color: var(--primary-color);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+
+/* ------------------------------------------ */
+/* --- 8. Footer --- */
+/* ------------------------------------------ */
+footer {
+    text-align: center;
+    padding: 30px 10px;
+    background-color: var(--secondary-color);
+    color: white;
+    font-size: 0.85em;
+    margin-top: 40px;
+}
+
+/* ------------------------------------------ */
+/* --- 9. Tablet and Desktop Responsiveness --- */
+/* ------------------------------------------ */
+@media (min-width: 768px) {
+    
+    .section-padding {
+        padding: 60px 50px;
+    }
+
+    /* Header & Navigation (Desktop) */
+    .menu-toggle {
+        display: none; /* Hide toggle on desktop */
+    }
+    
+    .nav-menu {
+        display: flex; /* Show nav links horizontally */
+        flex-direction: row;
+        position: static;
+        width: auto;
+        box-shadow: none;
+        background-color: transparent;
+    }
+
+    .nav-menu a {
+        padding: 0 15px;
+        border-bottom: none;
+    }
+
+    /* Hero */
+    .hero-content {
+        flex-direction: row; /* Image on left, text on right */
+        text-align: left;
+        max-width: 1000px;
+        margin: auto;
+        align-items: flex-start;
+    }
+    
+    .hero-image {
+        width: 250px;
+        height: 250px;
+        margin-right: 40px;
+        margin-bottom: 0;
+    }
+    
+    .hero-text h1 {
+        font-size: 4em;
+    }
+
+    /* Gallery (Masonry-like) */
+    .masonry-grid {
+        /* CSS Grid for desktop with masonry effect */
+        grid-template-columns: repeat(4, 1fr); /* 4 columns on desktop */
+        grid-auto-rows: 250px; /* Base row size for height variation */
+        gap: 20px;
+    }
+    
+    /* Responsive image height logic for masonry feel */
+    .masonry-grid img:nth-child(3n+1) { 
+        grid-row: span 2; /* Make every 3rd image taller */
+    }
+    .masonry-grid img:nth-child(5n+2) { 
+        grid-column: span 2; /* Make every 5th image wider */
+    }
+
+    /* Fan Wall Section New Design */
+.fanwall-section {
+    /* Apply a distinct background to the whole section for emphasis */
+    background-color: #fff0f5; /* Very light, soft pink background */
+    border-top: 1px solid #ffc0cb;
+    border-bottom: 1px solid #ffc0cb;
+    padding: 60px 15px; /* More vertical padding */
+}
+
+/* Container for the form and feed */
+.message-form, .message-feed {
+    background-color: var(--card-background);
+    padding: 25px;
+    border-radius: 16px; /* Slightly more rounded corners */
+    box-shadow: 0 6px 15px rgba(255, 105, 180, 0.1); /* Soft pink shadow */
+    margin-bottom: 30px;
+}
+
+/* Ensure the form content is centered */
+.message-form {
+    text-align: center; /* This helps center the submit button */
+}
+
+/* Textarea input style - CRUCIAL FIXES FOR LAYOUT */
+.message-form textarea {
+    width: 100%; /* FORCES width to fill the container */
+    min-height: 150px; /* Ensures a good size for writing */
+    padding: 15px;
+    margin-bottom: 15px; /* Space below textarea */
+    display: block; /* Ensures it takes up full line, preventing button overlap */
+    
+    /* Aesthetic styles */
+    border: 2px solid #f0f0f0;
+    border-radius: 8px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical; /* Allow resizing only vertically */
+}
+
+.message-form textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 5px rgba(255, 105, 180, 0.5);
+    outline: none;
+}
+
+/* Styles for the dynamically created message cards */
+.fan-message-card {
+    border-bottom: 1px dashed #f0f0f0; /* Use dashed line for softer divider */
+    padding: 15px 0;
+    transition: background-color 0.2s;
+}
+
+.fan-message-card:hover {
+    background-color: #fafafa; /* Subtle hover effect */
+}
+
+.fan-message-card:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.message-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    margin-bottom: 5px;
+}
+
+.message-author {
+    font-weight: 800; /* Bolder name */
+    color: var(--secondary-color); /* Darker text for readability */
+    /* Add a small gradient flair to the name */
+    background: linear-gradient(90deg, var(--primary-color), #ffaad5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.message-time {
+    color: var(--tertiary-color); 
+    font-size: 0.8em;
+}
+
+.message-text {
+    margin: 0;
+    font-style: italic; /* Make the message stand out */
+    color: #5d6071;
+}
+
+/* Desktop layout for better use of space */
+@media (min-width: 768px) {
+    .fanwall-section .message-form {
+        max-width: 600px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    }
+
+    .fun-facts {
+        columns: 2;
+        column-gap: 30px;
+    }
+}

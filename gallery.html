@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aneet Padda | Full Photo Gallery</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Links to your main stylesheet for consistent looks -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Small adjustment to ensure the full page content is correctly spaced */
+        main { padding-top: 20px; } 
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="logo">ANEET WORLD</div>
+        <nav class="nav-menu" id="navMenu">
+            <!-- Link back to the main page (index.html) -->
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="bio.html">Biography</a>
+            <a href="update.html">Updates</a>
+            <a href="fanwall.html">Fan Wall</a>
+            <a href="#quotes">Quotes</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+
+    <main>
+        
+        <!-- FULL GALLERY CONTENT -->
+        <section id="gallery" class="gallery-section section-padding">
+            <h2 class="text-center">🌟 Photo Gallery 🌟</h2>
+            
+            <p class="text-center mb-5">Welcome to the Woorld of Aneet Padda.</p>
+
+            <div class="gallery-categories">
+                <button data-category="all" class="active">All</button>
+                <button data-category="photoshoots">Photoshoots</button>
+                <button data-category="fanart">Fan Art</button>
+                <button data-category="candid">Candid</button>
+                <button data-category="events">Events</button>
+            </div>
+            
+            <div class="masonry-grid">
+                <!-- Repeated placeholders to show an extensive gallery (total 15 images) -->
+                
+                <!-- ROW 1 -->
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16549313482613030635" alt="Aneet Photoshoot Aesthetic" class="gallery-item" data-category="photoshoots">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16549313482613030635" alt="Aneet Fan Art" class="gallery-item" data-category="fanart">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16549313482613030635" alt="Aneet Candid Moment" class="gallery-item" data-category="candid">
+                <img src="http://googleusercontent.com/image_collection/image_retrieval/16549313482613030635" alt="Aneet Photoshoot Casual" class="gallery-item" data-category="photoshoots">
+                
+                <!-- ROW 2 - More variety -->
+                <img src="https://placehold.co/400x600/FFD1DC/000000?text=Event+Photo+A" alt="Aneet Event Photo A" class="gallery-item" data-category="events">
+                <img src="https://placehold.co/400x300/F0F8FF/000000?text=FanArt+Piece" alt="Fan Art Piece" class="gallery-item" data-category="fanart">
+                <img src="https://placehold.co/400x550/E6E6FA/000000?text=Photoshoot+Look" alt="Photoshoot Look" class="gallery-item" data-category="photoshoots">
+                <img src="https://placehold.co/400x400/98FB98/000000?text=Candid+Shot" alt="Candid Shot" class="gallery-item" data-category="candid">
+
+                <!-- ROW 3 - Even more placeholders -->
+                <img src="https://placehold.co/400x350/ADD8E6/000000?text=Edit+Art" alt="Edit Art" class="gallery-item" data-category="fanart">
+                <img src="https://placehold.co/400x500/F0E68C/000000?text=Event+Photo+B" alt="Aneet Event Photo B" class="gallery-item" data-category="events">
+                <img src="https://placehold.co/400x300/DDA0DD/000000?text=Photoshoot+Portrait" alt="Photoshoot Portrait" class="gallery-item" data-category="photoshoots">
+                <img src="https://placehold.co/400x650/F5DEB3/000000?text=Candid+Smile" alt="Candid Smile" class="gallery-item" data-category="candid">
+                
+                <!-- Final row for visual fill -->
+                <img src="https://placehold.co/400x450/B0C4DE/000000?text=Event+Moment" alt="Aneet Event Moment" class="gallery-item" data-category="events">
+                <img src="https://placehold.co/400x300/E0FFFF/000000?text=FanArt+Sketch" alt="Fan Art Sketch" class="gallery-item" data-category="fanart">
+                <img src="https://placehold.co/400x550/FAEBD7/000000?text=Photoshoot+CloseUp" alt="Photoshoot CloseUp" class="gallery-item" data-category="photoshoots">
+
+            </div>
+        </section>
+            <div style="text-align: center; margin-top: 40px;">
+                <!-- Link back to the main page (index.html) -->
+                <a href="index.html" class="cta-button">← Back to Main Page</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Image Modal for Click-to-Enlarge (Must be on this page too!) -->
+    <div id="imageModal" class="modal">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption"></div>
+    </div>
+
+    <!-- 2. CONNECTS THE JAVASCRIPT FILE (SCRIPTS.JS) -->
+    <script src="script.js"></script>
+</body>
+</html>

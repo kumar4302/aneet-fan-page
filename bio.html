@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aneet Padda | Full Biography & Timeline</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Links to your main stylesheet for consistent looks -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        /* --- Dedicated Bio Page Styling (Overrides/Additions) --- */
+        
+        /* Custom header banner for this page */
+        .bio-header-banner {
+            background: linear-gradient(90deg, var(--secondary-color) 0%, #7d8098 100%);
+            color: white;
+            padding: 80px 15px 40px;
+            text-align: center;
+        }
+
+        .bio-header-banner h1 {
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .bio-header-banner p {
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* Timeline Styling (Duplicated from styles.css for reference, if needed) */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+            list-style: none;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10px;
+            height: 100%;
+            width: 4px;
+            background: var(--tertiary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 24px;
+            height: 24px;
+            background: var(--primary-color);
+            border: 4px solid var(--background-color);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+        
+        /* Desktop/Tablet Layout (Two-column layout for the content grid) */
+        @media (min-width: 768px) {
+            .bio-content-grid {
+                grid-template-columns: 1fr 2fr; /* Bio on left, Timeline on right */
+            }
+            .timeline::before {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            .timeline-item {
+                width: 50%;
+                padding-left: 0;
+                padding-right: 40px;
+            }
+            .timeline-item:nth-child(odd) {
+                left: 0;
+                text-align: right;
+            }
+            .timeline-item:nth-child(even) {
+                left: 50%;
+                padding-left: 40px;
+                padding-right: 0;
+            }
+            .timeline-item:nth-child(odd)::before {
+                right: -12px;
+                left: auto;
+            }
+            .timeline-item:nth-child(even)::before {
+                left: -12px;
+                right: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header & Navigation -->
+    <header class="main-header">
+        <div class="logo">ANEET WORLD</div>
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="bio.html">Biography</a>
+            <a href="update.html">Updates</a>
+            <a href="fanwall.html">Fan Wall</a>
+            <a href="#quotes">Quotes</a>
+        </nav>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </header>
+
+    <main>
+        
+        <section class="bio-header-banner">
+            <h1>The Journey of Aneet Padda</h1>
+            <p>A look at her career highlights, achievements, and the path ahead.</p>
+        </section>
+
+        <section class="section-padding">
+            
+            <div class="bio-content-grid">
+                
+                <!-- Detailed Bio & Facts -->
+                <div class="bio-card-detail">
+                    <h2>Detailed Profile</h2>
+                    <p class="mb-4">Aneet Padda began her professional journey in 2020, quickly rising to prominence thanks to her natural on-screen presence and dedication to her craft. She successfully balances her academic life with demanding shooting schedules, embodying the spirit of a modern, multi-talented artist.</p>
+                    <p>Known for her role in the hit series "City Lights" and her standout performance in the music video "Saiyaara," Aneet has garnered a large, dedicated fanbase that appreciates her honest and relatable interactions on social media.</p>
+                    
+                    <h3 class="mt-5">Fun Facts & Interests</h3>
+                    <ul class="list-disc ml-5 mt-3">
+                        <li>**Hidden Talent:** She is proficient in playing the ukulele and often posts short musical snippets online.</li>
+                        <li>**Favorite Cuisine:** Authentic South Indian food.</li>
+                        <li>**Charity Work:** Actively supports local animal rescue organizations.</li>
+                        <li>**Motivation:** Considers Audrey Hepburn and Zendaya as her primary professional inspirations.</li>
+                    </ul>
+                </div>
+
+                <!-- Career Timeline -->
+                <div class="bio-card-detail">
+                    <h2>Career Timeline & Achievements</h2>
+                    <ul class="timeline">
+                        <li class="timeline-item">
+                            <div class="timeline-year">2020</div>
+                            <h4>Debut and Early Work</h4>
+                            <p>First appearance in commercials and short-form digital content, gaining initial traction on platforms like Instagram and YouTube.</p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-year">2021</div>
+                            <h4>Breakthrough Role: "City Lights"</h4>
+                            <p>Cast in the popular web series "City Lights" as the character 'Kavya.' This role established her as a recognized young actress.</p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-year">2022</div>
+                            <h4>Viral Success: "Saiyaara"</h4>
+                            <p>Starred in the hit music video "Saiyaara," which achieved massive global views and critical praise for her emotional depth.</p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-year">2023</div>
+                            <h4>Academic Excellence & Film Roles</h4>
+                            <p>Successfully balances her final year of college while shooting her first feature film, demonstrating commitment to both education and career.</p>
+                        </li>
+                        <li class="timeline-item">
+                            <div class="timeline-year">2024</div>
+                            <h4>Future Projects & Awards</h4>
+                            <p>Nominated for the 'Rising Star' award at the Digital Creators Summit. Preparing for her next major project, an action-comedy film.</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <a href="index.html" class="cta-button">← Back to Home Page</a>
+            </div>
+
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Aneet Padda Unofficial Fan Page. | Built with ❤️ by a Fan.</p>
+    </footer>
+
+    <!-- Script connection at the end of the body -->
+    <script src="scripts.js"></script>
+</body>
+</html>
